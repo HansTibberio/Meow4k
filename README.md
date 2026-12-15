@@ -1,6 +1,6 @@
 # Meow4k
 
-A 4096-byte UCI chess program for x86-64, written in NASM assembly.
+A 3917-byte UCI chess program for x86-64, written in NASM assembly.
 Requires an x86-64-v4 processor.
 
 No C library. No runtime. Just Linux system calls.
