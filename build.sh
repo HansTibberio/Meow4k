@@ -9,6 +9,6 @@ nasm -f bin -DDEBUG -o meow4k_dbg meow4k.asm
 chmod +x meow4k meow4k_dbg
 for f in meow4k; do
     size=$(wc -c < "$f")
-    echo "$f: $size bytes (límit 4096)"
+    echo "$f: $size bytes (limit 4096)"
     [ "$size" -le 4096 ] || { echo "ERROR: $f exceeds 4096 bytes"; exit 1; }
 done
