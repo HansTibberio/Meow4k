@@ -49,7 +49,7 @@ and `ponder` are not supported.
 -   **Hash:** Zobrist hash, recalculated at each node.
 -   **Time:** soft limit `t/40 + inc/2`; hard limit `t/8 + inc/2`.
 -   **Size:** short strings are stored in unused ELF header fields to
-    keep the tournament binary within 4096 bytes.
+    keep the release binary within 4096 bytes.
 
 ## License
 
