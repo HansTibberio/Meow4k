@@ -1221,6 +1221,7 @@ search:
     jle .sl
     movzx ecx, ax
     mov edx, [hist+rcx*4]
+    add edx, 0x20000000
     cmp eax, [rbx+L_KILLER]
     jne .s
     mov edx, 0x3FFFFFFF
@@ -1363,6 +1364,22 @@ search:
     mov edx, [rbx+L_DEPTH]
     imul edx, edx
     add [hist+rcx*4], edx
+    ; history malus for quiet moves tried before the cutoff move
+    lea rsi, [rbx+128]
+    mov edi, [rbx+L_CUR]
+    sub edi, 8
+.hm:
+    cmp esi, edi
+    jae .done
+    lodsq
+    movzx ecx, ah
+    cmp byte [rbx+rcx], 0
+    jne .hm
+    cmp eax, 0xFFFF
+    ja .hm
+    movzx ecx, ax
+    sub [hist+rcx*4], edx
+    jmp .hm
 .done:
     mov eax, [rbx+L_BEST]
     cmp dword [rbx+L_LEGAL], 0
