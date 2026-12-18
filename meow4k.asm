@@ -1207,17 +1207,19 @@ search:
     shr ecx, 16
     add edx, ecx
     jz .q
-    ; delta pruning in quiescence
-    cmp dword [rbx+L_DEPTH], 0
-    jg .nd
     test ecx, ecx
     jnz .nd
+    ; delta pruning in quiescence
+    cmp dword [rbx+L_DEPTH], 0
+    jg .see
     movsx ecx, word [mat+rdx*4-4]
     add ecx, [rbx+L_EVAL]
     add ecx, 400
     cmp ecx, [rbx+L_ALPHA]
     jl .sl
-    ; skip captures by a more valuable piece on a defended square
+.see:
+    ; capture by a more valuable piece on a defended square:
+    ; skipped in quiescence, ordered after the quiet moves elsewhere
     movzx ecx, al
     movzx ecx, byte [rbx+rcx]
     cmp ecx, edx
@@ -1230,7 +1232,11 @@ search:
     pop rsi
     pop rdx
     pop rax
-    jc .sl
+    jnc .nd
+    cmp dword [rbx+L_DEPTH], 0
+    jle .sl
+    mov edx, 0x10000000
+    jmp .s
 .nd:
     shl edx, 4
     movzx ecx, al
