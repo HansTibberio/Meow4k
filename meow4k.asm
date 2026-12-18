@@ -628,6 +628,14 @@ now:
     add rsp, 16
     ret
 
+; hgrav: history gravity, h -= h*d^2/16384 (ecx index, edx = d^2)
+hgrav:
+    mov eax, [hist+rcx*4]
+    imul eax, edx
+    sar eax, 14
+    sub [hist+rcx*4], eax
+    ret
+
 ; mateadj: eax score, edx delta -> adjust mate scores
 mateadj:
     cmp eax, MATE-1000
@@ -1377,6 +1385,7 @@ search:
     movzx ecx, cx
     mov edx, [rbx+L_DEPTH]
     imul edx, edx
+    call hgrav
     add [hist+rcx*4], edx
     ; history malus for quiet moves tried before the cutoff move
     lea rsi, [rbx+128]
@@ -1392,6 +1401,7 @@ search:
     cmp eax, 0xFFFF
     ja .hm
     movzx ecx, ax
+    call hgrav
     sub [hist+rcx*4], edx
     jmp .hm
 .done:
