@@ -1209,6 +1209,20 @@ search:
     add ecx, 400
     cmp ecx, [rbx+L_ALPHA]
     jl .sl
+    ; skip captures by a more valuable piece on a defended square
+    movzx ecx, al
+    movzx ecx, byte [rbx+rcx]
+    cmp ecx, edx
+    jbe .nd
+    push rax
+    push rdx
+    push rsi
+    movzx edx, ah
+    call attacked
+    pop rsi
+    pop rdx
+    pop rax
+    jc .sl
 .nd:
     shl edx, 4
     movzx ecx, al
